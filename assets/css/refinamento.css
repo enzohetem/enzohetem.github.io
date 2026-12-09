@@ -1,0 +1,62 @@
+/* Identidade editorial, estados e movimento. */
+:root{--ink:#121828;--night:#111529;--paper:#f5f5fa;--dim:#465067;--line:#d8dbe9;--primary:#4930a1;--accent:#ddf6a4;--lavender:#bcb8ff;--motion:cubic-bezier(.22,1,.36,1)}
+html{scroll-padding-top:5rem}
+body{font-feature-settings:"ss01" on}
+::selection{background:#d8ccff;color:#171329}
+.site-header{position:sticky;top:0;z-index:8;background:#111529f5;border-color:#333954}
+@supports(backdrop-filter:blur(12px)){.site-header{background:#111529ed;backdrop-filter:blur(16px)}}
+.read-progress{position:absolute;bottom:-1px;inset-inline:0;height:2px;transform:scaleX(var(--read,0));transform-origin:left;background:linear-gradient(90deg,var(--lavender),var(--accent));pointer-events:none}
+.brand .mark{border-radius:.65rem;box-shadow:0 0 18px #ddf6a425}
+.main-nav a{position:relative;color:#e8edf9}.main-nav a::after{content:"";position:absolute;bottom:.22rem;inset-inline:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .24s var(--motion)}
+.main-nav a:hover{text-decoration:none}.main-nav a:hover::after,.main-nav a[aria-current]::after{transform:scaleX(1)}
+.hero,.case-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 76% 1%,#373066 0,transparent 55%),linear-gradient(154deg,#111529 50%,#1e2140 100%)}
+.hero::before,.case-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.38;background-image:linear-gradient(#b8bbff16 1px,transparent 1px),linear-gradient(90deg,#b8bbff16 1px,transparent 1px);background-size:2.15rem 2.15rem;mask-image:linear-gradient(110deg,transparent,#000)}
+.hero-layout{align-items:center;grid-template-columns:1.22fr .91fr}
+.hero-role{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .85rem}
+.hero-role span{color:#dbdef6;font-size:.77rem;letter-spacing:.075em;border:1px solid #74789d;border-radius:3rem;padding:.24rem .56rem}
+.hero h1{font-size:clamp(3.55rem,10.7vw,9.2rem);line-height:.87;margin:.75rem 0 1.55rem}
+.hero h1 span{color:var(--accent);font:italic .90em/.98 Georgia,serif;letter-spacing:-.09em}
+.hero-intro{max-width:34ch;margin-bottom:1.6rem}
+.diagram{justify-self:stretch;background:linear-gradient(150deg,#34315d,#1e2440 74%);border-color:#777fa785;border-radius:1.2rem;box-shadow:0 1.25rem 4rem #07091c70;overflow:hidden;padding:1.1rem 1.25rem}
+.diagram-top{display:flex;align-items:center;gap:.65rem;color:#f1efff;font-size:.92rem;font-weight:650;letter-spacing:.01em}
+.diagram-light{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);box-shadow:0 0 14px #ddf6a494}
+.signature{display:block;width:100%;max-height:11rem;margin:.35rem 0 .65rem;filter:drop-shadow(0 0 8px #bfbbff40)}
+.path li{border:1px solid #7376a24d;border-radius:.62rem;background:#1f2948}.path li:last-child{background:#d9f0ac}
+.diagram figcaption{margin-top:.8rem}
+.button,button{transition:transform .24s var(--motion),background-color .24s,color .24s,border-color .24s,box-shadow .28s;border-radius:.62rem}
+.button:hover,button:not(:disabled):hover{transform:translateY(-2px)}.button:active,button:not(:disabled):active{transform:translateY(0)}
+.button.lime{box-shadow:0 .5rem 1.35rem #d9f0ac1d}.button.dark{background:#252344}
+section.work{padding-top:clamp(3.4rem,7vw,6rem)}
+.work-head{display:grid;grid-template-columns:1.35fr .75fr;gap:1rem 2rem;align-items:end;padding-bottom:1.4rem;margin-bottom:1.6rem}
+.work-head h2{margin-bottom:0}.work-head p:last-child{font-size:1.05rem;max-width:32ch;margin:0 0 .25rem}
+.project{border-radius:1.15rem;position:relative;box-shadow:0 .7rem 2rem #22203a08;transition:box-shadow .3s var(--motion),border-color .3s}
+.project:hover,.project:focus-within{box-shadow:0 1.05rem 2.9rem #32285715;border-color:#b4a8d5}
+.project-fluweila{background:linear-gradient(130deg,#f9f7ff 0%,#fff 60%)}
+.project-nox{background:linear-gradient(145deg,#f1f0ff,#fff 73%)}
+.project-toon{background:linear-gradient(145deg,#f0f4e6,#fff 73%)}
+.project .kicker{letter-spacing:.10em}
+.demo{background:#ece8fb;border-radius:.9rem}.queue li{border-radius:.55rem}
+.pill{transition:background-color .3s,color .3s;white-space:nowrap}
+.pill.changed{animation:tick .36s var(--motion) both}
+@keyframes tick{0%{opacity:.45;transform:scale(.91)}100%{opacity:1;transform:scale(1)}}
+.about{background:transparent}.contact{background:radial-gradient(ellipse at 75% 80%,#352e60 0,transparent 56%),var(--night)}
+.case-layout{gap:clamp(2rem,6vw,5rem)}.case-hero h1{font-weight:810}
+.case-nav{border:1px solid var(--line);border-radius:1rem;padding:1rem;background:#fff}
+.case-nav a{border-left:2px solid transparent;padding:.4rem .55rem;border-radius:.25rem;text-decoration:none}
+.case-nav a:hover{background:#f1ebfe}.case-nav a[aria-current]{border-left-color:#5d42b8;background:#ede8fc;color:#382578;font-weight:730}
+.case-section{scroll-margin-top:1.3rem;padding:0 0 1.65rem;margin-bottom:1.7rem}
+.case-section p{font-size:1.055rem}
+@media(min-width:42.01rem){.case-nav{position:sticky;top:6rem}}
+@media(max-width:50rem){.hero-layout{grid-template-columns:1fr}.hero h1{font-size:clamp(4rem,14vw,7.5rem)}.diagram{width:100%;max-width:34rem}}
+@media(max-width:38rem){.work-head{grid-template-columns:1fr}.work-head p:last-child{max-width:43ch}.hero h1{font-size:clamp(3.6rem,15vw,6rem)}.hero-role{font-size:.79rem}}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .hero-layout>div{animation:enter .8s var(--motion) both}
+ .diagram{animation:enter .94s .08s var(--motion) both}
+ .case-hero .wrap{animation:enter .72s var(--motion) both}
+ .wire{animation:wire-in .95s .14s var(--motion) both}
+ .ready .in-view{animation:enter .62s var(--motion) both}
+ @keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes wire-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.button:hover,button:not(:disabled):hover{transform:none}}

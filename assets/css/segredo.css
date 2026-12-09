@@ -1,0 +1,25 @@
+.t-php{background:var(--info);color:var(--info-ink);font-size:.54rem}
+.secret{position:relative;isolation:isolate;margin:1rem 0 1.4rem}
+.secret-card{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(9rem,.65fr);column-gap:1rem;align-items:center;min-height:16rem;border-radius:1.35rem;overflow:hidden;padding:clamp(1.25rem,4vw,2.65rem);border:1px solid #746aa1;color:#f1eeff;background:radial-gradient(ellipse at 78% 45%,#49366b 0,transparent 55%),linear-gradient(129deg,#1b1a32,#262040 66%,#32264e);box-shadow:0 .7rem 2.2rem var(--shadow)}
+:root[data-theme=dark] .secret-card{border-color:#665987;background:radial-gradient(ellipse at 78% 45%,#392751 0,transparent 55%),linear-gradient(129deg,#1c1b34,#282140 68%,#2f244e)}
+.secret-card::before{position:absolute;inset:0;content:"";background-image:radial-gradient(#daccff36 1px,transparent 1px);background-size:1.05rem 1.05rem;mask-image:linear-gradient(90deg,transparent,#000);opacity:.48;pointer-events:none}
+.secret-card h3{grid-row:2;max-width:19ch;margin:0 0 .5rem;font-size:clamp(1.9rem,4.4vw,3.35rem);letter-spacing:-.05em;color:#f8f5ff}
+.secret-kicker{grid-row:1;color:#d9c4ff;font-size:.76rem;text-transform:uppercase;letter-spacing:.11em;font-weight:800;margin:0 0 .72rem}
+.secret-kicker>span{display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:#d1baff;margin-right:.5rem;box-shadow:0 0 11px #d1baff91}
+.secret-description{grid-row:3;color:#ddd9ee;max-width:53ch;margin:0 0 .85rem}
+.secret-prompt{grid-row:4;width:max-content;display:flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:690;color:#decaff;margin-top:.15rem;opacity:.95}.secret-prompt svg{width:1.05rem;height:1.05rem}
+.secret-orbit{grid-column:2;grid-row:1 / span 4;margin:0;pointer-events:none;display:grid;place-items:center}.secret-orbit svg{width:min(100%,14rem);filter:drop-shadow(0 0 12px #bfabff64);transition:transform .75s cubic-bezier(.22,1,.36,1)}
+.secret-hit{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;border-radius:inherit;box-shadow:none;color:inherit;background:transparent;padding:0}
+.secret-hit:not(:disabled):hover,.secret-hit:not(:disabled):active{transform:none;background:transparent}.secret-hit:focus-visible{outline:3px solid #d5bfff;outline-offset:-6px}
+.secret:focus-within .secret-orbit svg,.secret:hover .secret-orbit svg{transform:rotate(-9deg) scale(1.07)}
+.secret-fx{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:visible;contain:style}
+.secret-live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.magic-burst{position:absolute;width:1px;height:1px;pointer-events:none}
+.magic-spark{position:absolute;left:-.45rem;top:-.45rem;width:var(--size);height:var(--size);background:var(--spark);clip-path:polygon(50% 0,59% 38%,100% 50%,59% 62%,50% 100%,41% 62%,0 50%,41% 38%);filter:drop-shadow(0 0 5px var(--spark));animation:magic-flight var(--time) cubic-bezier(.14,.67,.37,1) var(--delay) both}
+.magic-spark.dot{clip-path:circle(35%);width:calc(var(--size)*.72);height:calc(var(--size)*.72)}
+.magic-ring{position:absolute;width:2.1rem;height:2.1rem;left:-1.05rem;top:-1.05rem;border-radius:50%;border:1px solid #daccff;box-shadow:0 0 10px #c4b2ff8c;animation:magic-wave .82s ease-out both}
+@keyframes magic-flight{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.22)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--spin)) scale(.45)}}
+@keyframes magic-wave{from{transform:scale(.28);opacity:.82}to{transform:scale(3.9);opacity:0}}
+.secret.is-acknowledged .secret-card{outline:2px solid #d1baff;outline-offset:-4px}
+@media(max-width:33rem){.secret-card{grid-template-columns:minmax(0,1fr);padding-right:1.2rem}.secret-card h3,.secret-description,.secret-kicker,.secret-prompt{grid-column:1}.secret-orbit{position:absolute;right:-2rem;top:.7rem;width:9rem;opacity:.21}.secret-fx{overflow:hidden}}
+@media(prefers-reduced-motion:reduce){.magic-ring,.magic-spark{display:none}.secret:hover .secret-orbit svg,.secret:focus-within .secret-orbit svg{transform:none}}
